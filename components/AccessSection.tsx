@@ -16,9 +16,9 @@ export function AccessSection() {
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row lg:justify-end">
-          <Link
+          <Link prefetch={true}
             href="/access"
-            className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-blue-300/30 bg-blue-400/8 px-5 py-2.5 text-sm font-semibold text-blue-100 transition hover:border-blue-300/55 hover:bg-blue-400/14"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-blue-300/30 bg-blue-400/8 px-5 py-2.5 text-sm font-semibold text-blue-100 transition hover:border-blue-300/55 hover:bg-blue-400/14 active:bg-blue-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
           >
             Learn About Access
           </Link>

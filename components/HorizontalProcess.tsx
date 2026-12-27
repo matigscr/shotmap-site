@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, type MotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import { backgroundOpacity } from "./background/backgroundConfig";
 import { SchematicLayer } from "./background/SchematicLayer";
 
@@ -128,7 +128,7 @@ const mobileStepVisuals = [
 ];
 
 const captionTiming = [
-  { end: 0.12, label: "Text waiting" },
+  { end: -0.055, label: "Text waiting" },
   { end: 0.42, label: "Build active" },
   { end: 0.72, label: "Characters active" },
   { end: 1.02, label: "Coverage active" },
@@ -137,7 +137,8 @@ const captionTiming = [
 ];
 
 const visualTiming = [
-  { end: 0.06, label: "Image entering" },
+  { end: 0, label: "Image entering" },
+  { end: 0.056, label: "Original floorplan hold" },
   { end: 0.17, label: "Floorplan dissolving" },
   { end: 0.22, label: "Walls only hold" },
   { end: 0.42, label: "Props animating" },
@@ -152,7 +153,11 @@ const visualTiming = [
   { end: 1.62, label: "Output scroll" }
 ];
 
-const DESKTOP_PROCESS_SCROLL_HEIGHT_CLASS = "shotmap-process-desktop hidden h-[620vh] min-[900px]:block motion-reduce:hidden";
+// Reserve the approach separately from the original pinned animation timeline.
+const DESKTOP_SCROLL_HEIGHT_VH = 680;
+const SCROLL_ENTRY_VIEWPORT_FRACTION = 0.92;
+const DESKTOP_PIN_START = SCROLL_ENTRY_VIEWPORT_FRACTION / (DESKTOP_SCROLL_HEIGHT_VH / 100 - 1 + SCROLL_ENTRY_VIEWPORT_FRACTION);
+const DESKTOP_PROCESS_SCROLL_HEIGHT_CLASS = "shotmap-process-desktop hidden h-[680vh] min-[900px]:block motion-reduce:hidden";
 const STACKED_PROCESS_CLASS = "shotmap-process-stacked px-5 py-16 sm:px-8 sm:py-20 max-[899px]:block min-[900px]:hidden motion-reduce:block";
 
 function getTimingLabel(progress: number, timing: { end: number; label: string }[]) {
@@ -161,12 +166,93 @@ function getTimingLabel(progress: number, timing: { end: number; label: string }
 
 export function HorizontalProcess() {
   const sectionRef = useRef<HTMLElement>(null);
+  const desktopRef = useRef<HTMLDivElement>(null);
+  const [desktopMotion, setDesktopMotion] = useState<boolean | null>(null);
+  const [desktopPrepared, setDesktopPrepared] = useState(false);
+
+  // Keep the CSS breakpoints and reduced-motion fallback identical. Unlike the
+  // old dual mount, only the supported presentation creates motion subscriptions.
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
+    const update = () => setDesktopMotion(query.matches);
+    update();
+    if (typeof query.addEventListener === "function") {
+      query.addEventListener("change", update);
+      return () => query.removeEventListener("change", update);
+    }
+    query.addListener(update);
+    return () => query.removeListener(update);
+  }, []);
+
+  useEffect(() => {
+    if (desktopMotion !== true) {
+      setDesktopPrepared(false);
+      return;
+    }
+    const node = desktopRef.current;
+    if (!node) return;
+    // Prewarm shortly before the pinned sequence, not during the opening hero.
+    // Keep it mounted after that point so a rapid reverse scrub cannot reset
+    // the motion timeline. Scroll progress is clamped outside this sequence,
+    // and decorative loops have separate viewport/document pause controls.
+    // The fixed-height shell never unmounts, preserving sticky offsets.
+    const margin = Math.max(400, Math.min(800, Math.round(window.innerHeight * 0.7)));
+    const bounds = node.getBoundingClientRect();
+    if (bounds.bottom >= -margin && bounds.top <= window.innerHeight + margin) {
+      setDesktopPrepared(true);
+      return;
+    }
+    if (typeof IntersectionObserver === "undefined") {
+      setDesktopPrepared(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setDesktopPrepared(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: `${margin}px 0px` });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [desktopMotion]);
+
+  const showDesktop = desktopMotion === true && desktopPrepared;
+  return (
+    <section
+      ref={sectionRef}
+      className="relative overflow-clip"
+      data-process-state={showDesktop ? "desktop-ready" : desktopMotion === true ? "desktop-pending" : "stacked"}
+    >
+      <noscript>
+        <style>{`.shotmap-process-desktop{display:none!important}.shotmap-process-stacked{display:block!important}.shotmap-process-stacked article{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
+      <div ref={desktopRef} data-pause-offscreen className={DESKTOP_PROCESS_SCROLL_HEIGHT_CLASS}>
+        {showDesktop ? <DesktopProcess sectionRef={sectionRef} /> : (
+          <div className="sr-only">
+            {panels.map((panel) => (
+              <div key={panel.title}>
+                <h2>{panel.title}</h2>
+                <p>{panel.text}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      {desktopMotion !== true && <StackedProcess />}
+    </section>
+  );
+}
+
+function DesktopProcess({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) {
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start 92%", "end end"]
   });
   const TIMELINE_END = 1.71;
-  const timelineProgress = useTransform(scrollYProgress, [0, 1], [0, TIMELINE_END]);
+  // While the section approaches the top of the viewport, the first image
+  // enters horizontally without advancing any construction layers.
+  // Start the actual build only once the sticky canvas is fully in view.
+  const timelineProgress = useTransform(scrollYProgress, [0, DESKTOP_PIN_START, 1], [-0.24, 0, TIMELINE_END]);
 
 
   // This section owns the complete pinned sequence. The fixed scroll-height
@@ -174,18 +260,20 @@ export function HorizontalProcess() {
   // the wrapper ends.
   const captionStartX = "76vw";
   const captionEndX = "-76vw";
-  const visualX = useTransform(timelineProgress, [0, 0.158, 1.16, 1.34, TIMELINE_END], ["100vw", "0vw", "0vw", "-30vw", "-30vw"]);
+  const visualX = useTransform(timelineProgress, [-0.14, 0, 1.16, 1.34, TIMELINE_END], ["100vw", "0vw", "0vw", "-30vw", "-30vw"]);
   const visualScale = useTransform(timelineProgress, [0, 1.16, 1.34, TIMELINE_END], [1, 1, 0.82, 0.82]);
-  const visualY = useTransform(timelineProgress, [0, TIMELINE_END], [0, 0]);
+  const visualY = 0;
   const handoffTextOpacity = useTransform(timelineProgress, [1.18, 1.24, 1.38, 1.44], [0, 1, 1, 0]);
   const handoffTextX = useTransform(timelineProgress, [1.18, 1.32, 1.44], ["42vw", "0vw", "0vw"]);
-  const handoffTextY = useTransform(timelineProgress, [1.18, 1.38, 1.44], ["8vh", "8vh", "-16vh"]);
+  // The instant the horizontal slide ends, scroll carries the text upward.
+  // Match normal page-scroll speed through the handoff instead of holding it.
+  const handoffTextY = useTransform(timelineProgress, [1.18, 1.32, 1.44], ["8vh", "8vh", "-32vh"]);
   const outputTextOpacity = useTransform(timelineProgress, [1.44, 1.5, 1.64, TIMELINE_END], [0, 1, 1, 0]);
   const outputTextY = useTransform(timelineProgress, [1.44, 1.56, TIMELINE_END], ["22vh", "0vh", "-14vh"]);
   const captionMotion = [
     {
-      opacity: useTransform(timelineProgress, [0.082, 0.11, 0.54, 0.57], [0, 1, 1, 0]),
-      x: useTransform(timelineProgress, [0.082, 0.57], [captionStartX, captionEndX])
+      opacity: useTransform(timelineProgress, [-0.055, -0.015, 0.54, 0.57], [0, 1, 1, 0]),
+      x: useTransform(timelineProgress, [-0.055, 0.18, 0.57], [captionStartX, "0vw", captionEndX])
     },
     {
       opacity: useTransform(timelineProgress, [0.42, 0.45, 0.84, 0.87], [0, 1, 1, 0]),
@@ -316,20 +404,15 @@ export function HorizontalProcess() {
   const packetShellOpacity = useTransform(timelineProgress, [1.105, 1.115], [0, 1]);
   const packetTopOpacity = useTransform(timelineProgress, [1.166, 1.18], [0, 1]);
   const packetBottomOpacity = useTransform(timelineProgress, [1.25, 1.27], [0, 1]);
-  const packetScale = useTransform(timelineProgress, [1.165, 1.19], [1, 1]);
+  const packetScale = 1;
   const workingMockOpacity = useTransform(timelineProgress, [1.166, 1.18], [1, 0]);
   const workingMockScaleX = useTransform(timelineProgress, [1.115, 1.165], [1, 0.4359]);
-  const workingMockScaleY = useTransform(timelineProgress, [1.115, 1.165], [1, 0.4359]);
+  const workingMockScaleY = workingMockScaleX;
   const workingMockX = useTransform(timelineProgress, [1.115, 1.165], [0, -16]);
   const workingMockY = useTransform(timelineProgress, [1.115, 1.165], [0, -111]);
 
   return (
-    <section ref={sectionRef} className="relative overflow-clip">
-      <noscript>
-        <style>{`.shotmap-process-desktop{display:none!important}.shotmap-process-stacked{display:block!important}`}</style>
-      </noscript>
-      <div className={DESKTOP_PROCESS_SCROLL_HEIGHT_CLASS}>
-        <div className="sticky top-0 h-screen overflow-hidden">
+    <div className="sticky top-0 h-screen overflow-hidden">
         {DEBUG_TIMING_COUNTER && <TimingDebugPanel timelineProgress={timelineProgress} />}
         <div className="pointer-events-none absolute inset-0 bg-[rgba(5,7,11,0.42)]" />
         <motion.div
@@ -377,16 +460,10 @@ export function HorizontalProcess() {
         >
           {["left-[18%] top-[22%]", "left-[44%] top-[70%]", "left-[72%] top-[34%]", "left-[86%] bottom-[18%]"].map(
             (position, index) => (
-              <motion.span
+              <span
                 key={position}
-                className={`absolute ${position} h-2 w-2 rounded-full bg-[rgba(120,160,255,0.18)] shadow-[0_0_24px_rgba(80,120,255,0.18)] will-change-transform`}
-                animate={{ x: [-10, 10, -10], y: [-14, 14, -14] }}
-                transition={{
-                  duration: 7 + (index % 3),
-                  delay: index * 0.9,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
+                className={`absolute ${position} h-2 w-2 rounded-full bg-[rgba(120,160,255,0.18)] shadow-[0_0_24px_rgba(80,120,255,0.18)] motion-loop process-marker-drift`}
+                style={{ animationDuration: `${7 + (index % 3)}s`, animationDelay: `${index * 0.9}s` }}
               />
             )
           )}
@@ -495,10 +572,13 @@ export function HorizontalProcess() {
             ))}
           </div>
         </motion.div>
-        </div>
-      </div>
+    </div>
+  );
+}
 
-      <div className={STACKED_PROCESS_CLASS}>
+function StackedProcess() {
+  return (
+    <div className={STACKED_PROCESS_CLASS}>
         <div className="mx-auto max-w-3xl space-y-10 sm:space-y-12">
           {panels.map((panel, index) => (
             <motion.article
@@ -507,7 +587,7 @@ export function HorizontalProcess() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="grid min-w-0 gap-5 rounded-[1.25rem] border border-blue-300/18 bg-white/[0.025] p-4 shadow-[0_20px_70px_rgba(0,0,0,0.28)] sm:gap-6 sm:p-5 md:grid-cols-[0.95fr_1fr] md:items-center"
+              className="motion-reduce:!opacity-100 motion-reduce:!transform-none grid min-w-0 gap-5 rounded-[1.25rem] border border-blue-300/18 bg-white/[0.025] p-4 shadow-[0_20px_70px_rgba(0,0,0,0.28)] sm:gap-6 sm:p-5 md:grid-cols-[0.95fr_1fr] md:items-center"
             >
               <div className="order-1 min-w-0 md:order-2">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-blue-300 sm:mb-4 sm:tracking-[0.34em]">
@@ -524,8 +604,7 @@ export function HorizontalProcess() {
             </motion.article>
           ))}
         </div>
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -572,7 +651,7 @@ type ProgressiveShotmapVisualProps = {
   motionPathClip: MotionValue<string>;
   motionPathOpacity: MotionValue<number>;
   packetBottomOpacity: MotionValue<number>;
-  packetScale: MotionValue<number>;
+  packetScale: number;
   packetShellOpacity: MotionValue<number>;
   packetTopOpacity: MotionValue<number>;
   propGroupOpacities: MotionValue<number>[];
@@ -644,7 +723,7 @@ function ProgressiveShotmapVisual({
                 alt={frame.alt}
                 style={{ opacity: frameOpacities[index] }}
                 className="absolute inset-0 h-full w-full object-cover"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 draggable={false}
               />
@@ -661,7 +740,7 @@ function ProgressiveShotmapVisual({
                   scale: propGroupScales[index],
                   y: propGroupY[index]
                 }}
-                className="absolute inset-0 h-full w-full object-cover will-change-transform"
+                className="absolute inset-0 h-full w-full object-cover"
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -690,7 +769,7 @@ function ProgressiveShotmapVisual({
                   scale: characterGroupScales[index],
                   y: characterGroupY[index]
                 }}
-                className="absolute inset-0 h-full w-full object-cover will-change-transform"
+                className="absolute inset-0 h-full w-full object-cover"
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -727,7 +806,7 @@ function ProgressiveShotmapVisual({
                   x: cameraWaveX[index],
                   y: cameraWaveY[index]
                 }}
-                className="absolute inset-0 h-full w-full object-cover will-change-transform"
+                className="absolute inset-0 h-full w-full object-cover"
                 loading="lazy"
                 decoding="async"
                 draggable={false}

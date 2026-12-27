@@ -14,10 +14,10 @@ export default function DownloadsPage() {
     <main className="relative z-10 min-h-screen px-5 py-10 text-white sm:px-8 lg:py-14">
       <div className="mx-auto max-w-5xl">
         <nav className="flex items-center justify-between gap-4 text-sm">
-          <Link href="/download" className="font-semibold text-blue-200 transition hover:text-white">
+          <Link prefetch={true} href="/download" className="font-semibold text-blue-200 transition hover:text-white">
             Back to app download
           </Link>
-          <Link href="/" className="text-slate-400 transition hover:text-white">
+          <Link prefetch={true} href="/" className="text-slate-400 transition hover:text-white">
             Shotmap Studio
           </Link>
         </nav>

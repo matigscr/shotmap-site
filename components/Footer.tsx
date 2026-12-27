@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const links = [
   { label: "Access", href: "/access" },
   { label: "Terms", href: "/terms" },
@@ -14,14 +16,20 @@ export function Footer() {
         <p>Shotmap Studio</p>
         <nav className="flex flex-wrap items-center justify-center gap-2 sm:gap-5" aria-label="Legal links">
           {links.map((link) => (
-            <a
+            <Link prefetch={true}
               key={link.href}
               href={link.href}
-              className="inline-flex max-sm:min-h-[44px] items-center px-2 font-medium text-slate-400 transition hover:text-blue-200"
+              className="inline-flex max-sm:min-h-[44px] items-center px-2 font-medium text-slate-400 transition hover:text-blue-200 active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
+          <a
+            href="mailto:support@adamsampson.com"
+            className="inline-flex max-sm:min-h-[44px] items-center px-2 font-medium text-slate-400 transition hover:text-blue-200 active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
+          >
+            Support
+          </a>
         </nav>
       </div>
     </footer>

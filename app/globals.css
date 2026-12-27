@@ -15,6 +15,21 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Remove the legacy double-tap click delay while preserving pinch zoom. */
+a, button {
+  touch-action: manipulation;
+}
+
+/* Immediately acknowledge the press, including before hydration. */
+a[href]:active, button:enabled:active {
+  transition-duration: 0ms !important;
+}
+
+main a[href]:active {
+  outline: 2px solid rgba(147, 197, 253, 0.85);
+  outline-offset: 3px;
+}
+
 body {
   margin: 0;
   background: #0a0a0d;
@@ -129,15 +144,15 @@ body {
   }
 }
 
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .credit-marquee,
-  .workflow-progress-sweep {
-    animation: none;
+  .motion-loop {
+    animation: none !important;
   }
+
 }
 
 .light-ui {
@@ -187,4 +202,75 @@ body {
   .render-contained {
     contain-intrinsic-size: 1px 760px;
   }
+}
+
+/* The following keep the original decorative keyframes/timing, but let the
+   browser animate transform and opacity natively instead of JS each frame. */
+.coverage-grid-drift-animation {
+  animation: coverage-grid-drift-native 96s linear infinite;
+}
+
+@keyframes coverage-grid-drift-native {
+  from { transform: translate(0, 0); }
+  to { transform: translate(var(--grid-drift-x, 15px), var(--grid-drift-y, 40px)); }
+}
+
+.schematic-camera-drift {
+  animation: schematic-camera-drift 10s ease-in-out infinite both;
+}
+
+@keyframes schematic-camera-drift {
+  0%, 100% { transform: translate(-4px, -6px); }
+  50% { transform: translate(4px, 6px); }
+}
+
+.schematic-point-drift {
+  animation: schematic-point-drift 11s ease-in-out infinite both;
+}
+
+@keyframes schematic-point-drift {
+  0%, 100% { transform: translate(-4px, 6px); }
+  50% { transform: translate(4px, -6px); }
+}
+
+.schematic-path-draw {
+  stroke-dasharray: 1 1;
+  animation: schematic-path-draw 13s ease-in-out infinite both;
+}
+
+@keyframes schematic-path-draw {
+  /* 9s draw/fade plus the original 4s repeat delay. */
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  34.6153846% { stroke-dashoffset: 0; opacity: 0.95; }
+  69.2307692%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.process-marker-drift {
+  animation: process-marker-drift 7s ease-in-out infinite both;
+}
+
+@keyframes process-marker-drift {
+  0%, 100% { transform: translate(-10px, -14px); }
+  50% { transform: translate(10px, 14px); }
+}
+
+/* Pause decorative loops at their current phase offscreen or in hidden tabs. */
+html[data-motion-paused] .motion-loop,
+[data-motion-offscreen="true"].motion-loop,
+[data-motion-offscreen="true"] .motion-loop {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schematic-path-draw {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Keep the exact V3 scroll shell and motion timeline mounted, but do not
+   paint the sticky visual or its many image layers when outside the viewport. */
+.shotmap-process-desktop[data-motion-offscreen="true"] > .sticky {
+  visibility: hidden;
 }

@@ -18,7 +18,7 @@ export default function BuyPage() {
     <main className="relative z-10 min-h-screen px-5 py-10 text-white sm:px-8 lg:py-14">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-blue-500/10 blur-3xl" />
       <div className="relative mx-auto max-w-4xl">
-        <Link
+        <Link prefetch={true}
           href="/"
           className="inline-flex text-sm font-semibold text-blue-200 transition hover:text-white"
         >

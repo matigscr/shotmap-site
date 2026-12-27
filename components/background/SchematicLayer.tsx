@@ -63,7 +63,7 @@ export function SchematicLayer({
   return (
     <motion.div
       style={{ x, y, scale }}
-      className={`pointer-events-none absolute inset-0 will-change-transform ${intensityClass[intensity]} ${className}`}
+      className={`pointer-events-none absolute inset-0 ${intensityClass[intensity]} ${className}`}
       aria-hidden="true"
     >
       {showPaths &&
@@ -74,52 +74,40 @@ export function SchematicLayer({
             viewBox="0 0 580 260"
             fill="none"
           >
-            <motion.path
+            <path
               d={path.d}
               stroke="rgba(120,160,255,0.1)"
               strokeWidth="1.5"
               strokeLinecap="round"
-              initial={reduceMotion ? undefined : { pathLength: 0, opacity: 0 }}
-              animate={reduceMotion ? undefined : { pathLength: [0, 1, 1], opacity: [0, 0.95, 0] }}
-              transition={reduceMotion ? undefined : {
-                duration: 9,
-                delay: path.delay,
-                repeat: Infinity,
-                repeatDelay: 4,
-                ease: "easeInOut"
-              }}
+              pathLength={1}
+              className={reduceMotion ? undefined : "schematic-path-draw motion-loop"}
+              style={reduceMotion ? undefined : { animationDelay: `${path.delay}s` }}
             />
           </svg>
         ))}
 
       {cameras.map((position, index) => (
-        <motion.div
+        <div
           key={position}
-          className={`absolute ${position} flex items-center gap-1.5 opacity-[0.54] will-change-transform`}
-          animate={reduceMotion ? undefined : { x: [-4, 4, -4], y: [-6, 6, -6] }}
-          transition={reduceMotion ? undefined : {
-            duration: 10 + (index % 5),
-            delay: index * 1.3,
-            repeat: Infinity,
-            ease: "easeInOut"
+          className={`absolute ${position} flex items-center gap-1.5 opacity-[0.54] ${reduceMotion ? "" : "schematic-camera-drift motion-loop"}`}
+          style={reduceMotion ? undefined : {
+            animationDuration: `${10 + (index % 5)}s`,
+            animationDelay: `${index * 1.3}s`
           }}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[rgba(120,160,255,0.24)]" />
           <span className="h-0 w-0 border-y-[4px] border-l-[9px] border-y-transparent border-l-[rgba(120,160,255,0.18)]" />
-        </motion.div>
+        </div>
       ))}
 
       {["left-[34%] top-[18%]", "right-[9%] bottom-[28%]", "left-[7%] bottom-[20%]", "right-[46%] top-[72%]"].map(
         (position, index) => (
-          <motion.span
+          <span
             key={position}
-            className={`absolute ${position} h-1.5 w-1.5 rounded-full bg-[rgba(120,160,255,0.18)] opacity-[0.48] will-change-transform`}
-            animate={reduceMotion ? undefined : { y: [6, -6, 6], x: [-4, 4, -4] }}
-            transition={reduceMotion ? undefined : {
-              duration: 11 + (index % 4),
-              delay: index * 1.7,
-              repeat: Infinity,
-              ease: "easeInOut"
+            className={`absolute ${position} h-1.5 w-1.5 rounded-full bg-[rgba(120,160,255,0.18)] opacity-[0.48] ${reduceMotion ? "" : "schematic-point-drift motion-loop"}`}
+            style={reduceMotion ? undefined : {
+              animationDuration: `${11 + (index % 4)}s`,
+              animationDelay: `${index * 1.7}s`
             }}
           />
         )

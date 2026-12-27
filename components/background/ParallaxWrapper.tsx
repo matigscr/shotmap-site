@@ -1,12 +1,50 @@
 "use client";
 
 import { useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { BackgroundBase } from "./BackgroundBase";
 import { backgroundMotion, backgroundOpacity } from "./backgroundConfig";
 import { GridOverlay } from "./GridOverlay";
 import { SchematicLayer } from "./SchematicLayer";
 
+// Coordinate purely decorative CSS loops without a per-frame React/JS loop.
+// The ordinary page sections stay server-rendered and can opt in via an attribute.
+function useDecorativeMotionVisibility() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncVisibility = () => {
+      root.toggleAttribute("data-motion-paused", document.hidden);
+    };
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", syncVisibility);
+      root.removeAttribute("data-motion-paused");
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const sections = document.querySelectorAll<HTMLElement>("[data-pause-offscreen]");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        (entry.target as HTMLElement).dataset.motionOffscreen = String(!entry.isIntersecting);
+      }
+    });
+    sections.forEach((section) => observer.observe(section));
+    return () => {
+      observer.disconnect();
+      sections.forEach((section) => delete section.dataset.motionOffscreen);
+    };
+  }, [pathname]);
+}
+
 export function ParallaxWrapper() {
+  useDecorativeMotionVisibility();
+  const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const gridY = useTransform(scrollYProgress, [0, 1], [0, backgroundMotion.gridParallaxY]);
@@ -15,7 +53,7 @@ export function ParallaxWrapper() {
   const schematicScale = useTransform(scrollYProgress, [0, 1], [1, backgroundMotion.schematicScale]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div className={`pointer-events-none fixed inset-0 z-0 overflow-hidden${pathname === "/access" ? " hidden" : ""}`} aria-hidden="true">
       <BackgroundBase />
       <GridOverlay y={gridY} opacity={backgroundOpacity.grid} reduceMotion={shouldReduceMotion} />
       <SchematicLayer

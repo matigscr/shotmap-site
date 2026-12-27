@@ -9,7 +9,7 @@ const items = [
 
 export function Workflow() {
   return (
-    <section className="render-contained relative z-20 bg-white/[0.014] px-5 pb-10 pt-10 sm:px-8 sm:pt-14 lg:pt-16">
+    <section data-pause-offscreen className="render-contained relative z-20 bg-white/[0.014] px-5 pb-10 pt-10 sm:px-8 sm:pt-14 lg:pt-16">
       <div className="mx-auto max-w-4xl text-center">
         <h2
           className="text-4xl font-semibold leading-tight !text-white [text-shadow:0_0_24px_rgba(255,255,255,0.08)] sm:text-5xl"
@@ -19,7 +19,7 @@ export function Workflow() {
         </h2>
       </div>
       <div className="relative mx-auto mt-8 max-w-6xl overflow-visible rounded-[1.75rem]">
-        <div className="workflow-progress-sweep pointer-events-none absolute inset-y-3 left-0 right-0 rounded-[50%] bg-blue-400/12 blur-3xl" />
+        <div className="workflow-progress-sweep motion-loop pointer-events-none absolute inset-y-3 left-0 right-0 rounded-[50%] bg-blue-400/12 blur-3xl" />
         <div className="pointer-events-none absolute left-10 right-10 top-9 hidden h-px bg-gradient-to-r from-transparent via-blue-200/35 to-transparent md:block" />
         <div className="relative grid gap-4 md:grid-cols-4">
           {items.map((item, index) => (

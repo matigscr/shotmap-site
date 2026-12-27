@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DownloadThenTrialLink } from "@/components/DownloadThenTrialLink";
 import { getDownload } from "@/lib/downloads";
 
 export const metadata = {
@@ -17,10 +16,10 @@ export default function DownloadPage() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-blue-500/10 blur-3xl" />
       <div className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl flex-col">
         <nav className="flex items-center justify-between gap-4 text-sm">
-          <Link href="/" className="font-semibold text-blue-200 transition hover:text-white">
+          <Link prefetch={true} href="/" className="inline-flex min-h-[44px] items-center font-semibold text-blue-200 transition hover:text-white">
             Back to Shotmap Studio
           </Link>
-          <Link href="/downloads" className="text-slate-400 transition hover:text-white">
+          <Link prefetch={true} href="/downloads" className="inline-flex min-h-[44px] items-center text-slate-400 transition hover:text-white">
             Other downloads
           </Link>
         </nav>
@@ -51,13 +50,13 @@ export default function DownloadPage() {
 
             <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               {appDownload?.available ? (
-                <DownloadThenTrialLink
+                <a
                   href={appDownload.publicPath ?? `/download/${appDownload.slug}`}
                   download={appDownload.filename}
-                  className="inline-flex justify-center rounded-full bg-electric px-9 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-400"
+                  className="inline-flex justify-center rounded-full bg-electric px-9 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-400 active:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
                 >
                   Download for Mac
-                </DownloadThenTrialLink>
+                </a>
               ) : (
                 <span className="inline-flex justify-center rounded-full border border-white/10 px-9 py-3.5 text-sm font-semibold text-slate-400">
                   Installer Coming Soon
@@ -65,7 +64,7 @@ export default function DownloadPage() {
               )}
               <a
                 href={purchaseHref}
-                className="inline-flex justify-center rounded-full border border-white/15 bg-white/[0.06] px-9 py-3.5 text-sm font-semibold text-white transition hover:border-blue-300/60 hover:bg-white/12"
+                className="inline-flex justify-center rounded-full border border-white/15 bg-white/[0.06] px-9 py-3.5 text-sm font-semibold text-white transition hover:border-blue-300/60 hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
               >
                 Buy License
               </a>
@@ -80,7 +79,7 @@ export default function DownloadPage() {
             <div className="relative mx-auto mt-12 grid max-w-2xl gap-3 border-t border-white/10 pt-6 text-sm leading-6 text-slate-400 sm:grid-cols-3">
               <p>Open the DMG.</p>
               <p>Move to Applications.</p>
-              <p>Start trial in app.</p>
+              <Link prefetch={true} href="/trial" className="text-blue-200 underline decoration-blue-300/40 underline-offset-4 transition hover:text-white">Start trial in app.</Link>
             </div>
 
             {appDownload?.checksum ? (

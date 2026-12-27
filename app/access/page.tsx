@@ -34,12 +34,12 @@ export default function AccessPage() {
 
       <div className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl flex-col">
         <nav className="flex items-center justify-between gap-4 text-sm">
-          <Link href="/" className="font-semibold text-blue-200 transition hover:text-white">
+          <Link prefetch={true} href="/" className="inline-flex min-h-[44px] items-center font-semibold text-blue-200 transition hover:text-white">
             Back to Shotmap Studio
           </Link>
           <a
             href="https://access.shotmapstudio.com"
-            className="text-slate-400 transition hover:text-white"
+            className="inline-flex min-h-[44px] items-center text-slate-400 transition hover:text-white"
           >
             Open Access
           </a>
@@ -76,13 +76,13 @@ export default function AccessPage() {
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <a
                 href="https://access.shotmapstudio.com"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-electric px-8 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-400"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-electric px-8 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-400 active:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
               >
                 Open Access
               </a>
-              <Link
+              <Link prefetch={true}
                 href="/"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-8 py-3 text-sm font-semibold text-white transition hover:border-blue-300/60 hover:bg-white/12"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-8 py-3 text-sm font-semibold text-white transition hover:border-blue-300/60 hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
               >
                 Back to Shotmap Studio
               </Link>

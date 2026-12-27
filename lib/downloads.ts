@@ -44,45 +44,45 @@ export const downloads: DownloadAsset[] = [
     slug: "terms",
     title: "Terms of Service",
     description: "The current Shotmap Studio terms document.",
-    filename: "shotmap-terms.docx",
-    publicPath: "/legal/shotmap-terms.docx",
-    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    filename: "shotmap-studio-terms-of-service.pdf",
+    publicPath: "/legal/shotmap-studio-terms-of-service.pdf",
+    contentType: "application/pdf",
     category: "legal",
     available: true,
-    sizeLabel: "DOCX"
+    sizeLabel: "PDF"
   },
   {
     slug: "privacy",
     title: "Privacy Policy",
     description: "The current Shotmap Studio privacy document.",
-    filename: "shotmap-privacy.docx",
-    publicPath: "/legal/shotmap-privacy.docx",
-    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    filename: "shotmap-studio-privacy-policy.pdf",
+    publicPath: "/legal/shotmap-studio-privacy-policy.pdf",
+    contentType: "application/pdf",
     category: "legal",
     available: true,
-    sizeLabel: "DOCX"
+    sizeLabel: "PDF"
   },
   {
     slug: "refund",
     title: "Refund Policy",
     description: "The current Shotmap Studio refund policy document.",
-    filename: "shotmap-refund.docx",
-    publicPath: "/legal/shotmap-refund.docx",
-    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    filename: "shotmap-studio-refund-policy.pdf",
+    publicPath: "/legal/shotmap-studio-refund-policy.pdf",
+    contentType: "application/pdf",
     category: "legal",
     available: true,
-    sizeLabel: "DOCX"
+    sizeLabel: "PDF"
   },
   {
     slug: "eula",
     title: "End User License Agreement",
     description: "The current Shotmap Studio EULA document.",
-    filename: "shotmap-eula.docx",
-    publicPath: "/legal/shotmap-eula.docx",
-    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    filename: "shotmap-studio-desktop-eula.pdf",
+    publicPath: "/legal/shotmap-studio-desktop-eula.pdf",
+    contentType: "application/pdf",
     category: "legal",
     available: true,
-    sizeLabel: "DOCX"
+    sizeLabel: "PDF"
   }
 ];
 

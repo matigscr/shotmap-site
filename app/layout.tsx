@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ParallaxWrapper } from "@/components/background/ParallaxWrapper";
+import { RoutePrefetch } from "@/components/RoutePrefetch";
+import { RouteTimingProbe } from "@/components/RouteTimingProbe";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,6 +40,8 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ParallaxWrapper />
+        <RoutePrefetch />
+        <RouteTimingProbe />
         {children}
       </body>
     </html>

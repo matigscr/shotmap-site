@@ -31,33 +31,35 @@ export function OutputFeature() {
             />
           </div>
         </Reveal>
-        <Reveal className="max-w-3xl">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-blue-300">
-            Output
-          </p>
-          <h2 className="text-[2rem] font-semibold leading-tight text-white sm:text-5xl">
-            Communicate your coverage in seconds
-          </h2>
-          <p className="mt-5 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-            Generate a complete schematic with legend - ready for your crew.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {chips.map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full border border-blue-300/25 bg-blue-400/10 px-4 py-2 text-sm font-medium text-blue-100"
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
+        <div className="max-w-3xl">
+          <Reveal>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-blue-300">
+              Output
+            </p>
+            <h2 className="text-[2rem] font-semibold leading-tight text-white sm:text-5xl">
+              Communicate your coverage in seconds
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+              Generate a complete schematic with legend - ready for your crew.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {chips.map((chip) => (
+                <span
+                  key={chip}
+                  className="rounded-full border border-blue-300/25 bg-blue-400/10 px-4 py-2 text-sm font-medium text-blue-100"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </Reveal>
           <a
             href="/download/sample-export"
-            className="mt-8 inline-flex min-h-[46px] items-center justify-center rounded-full bg-electric px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-400"
+            className="mt-8 inline-flex min-h-[46px] items-center justify-center rounded-full bg-electric px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-400 active:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
           >
             Download Sample Export
           </a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

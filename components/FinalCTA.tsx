@@ -14,7 +14,7 @@ export function FinalCTA() {
           <div className="relative mx-auto mt-2 inline-block max-w-full lg:mx-0 lg:max-w-3xl">
             <div className="mb-4 flex flex-col items-center gap-3 lg:flex-row lg:justify-start">
               <div className="relative shrink-0">
-                <div className="absolute left-1/2 top-1/2 h-[4.75rem] w-[5.5rem] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-blue-400/26 blur-2xl" />
+                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[4.75rem] w-[5.5rem] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-blue-400/26 blur-2xl" />
                 <div className="relative h-14 w-14 overflow-hidden rounded-[0.5rem] shadow-[0_0_22px_rgba(59,130,246,0.46),0_12px_26px_rgba(0,0,0,0.40)]">
                   <Image
                     src="/shotmap-app-icon.png"
@@ -56,13 +56,13 @@ export function FinalCTA() {
             <div className="mx-auto mt-5 flex w-full max-w-sm lg:max-w-none flex-col items-center justify-center gap-3">
               <div className="flex w-full flex-col justify-center gap-3">
                 <DownloadThenTrialLink
-                  className="relative isolate inline-flex min-h-[46px] items-center justify-center rounded-full bg-electric px-8 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-400"
+                  className="relative isolate inline-flex min-h-[46px] items-center justify-center rounded-full bg-electric px-8 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-400 active:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
                 >
                   Start Free Trial
                 </DownloadThenTrialLink>
                 <a
                   href={purchaseHref}
-                  className="relative isolate inline-flex min-h-[46px] items-center justify-center rounded-full border border-blue-300/40 bg-blue-400/10 px-8 py-3 text-sm font-semibold text-blue-100 transition hover:border-blue-300/70 hover:bg-blue-400/18"
+                  className="relative isolate inline-flex min-h-[46px] items-center justify-center rounded-full border border-blue-300/40 bg-blue-400/10 px-8 py-3 text-sm font-semibold text-blue-100 transition hover:border-blue-300/70 hover:bg-blue-400/18 active:bg-blue-400/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
                 >
                   Purchase License
                 </a>

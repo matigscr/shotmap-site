@@ -27,7 +27,7 @@ export function LegalPage({ title, lastUpdated = "May 2026", intro, pdfHref, htm
     <main className="relative z-10 min-h-screen px-5 py-16 text-slate-100 sm:px-8 lg:py-24">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-blue-500/10 blur-3xl" />
       <article className="relative mx-auto max-w-4xl rounded-[1.75rem] border border-blue-300/15 bg-white/[0.045] p-6 shadow-[0_28px_100px_rgba(0,0,0,0.36)] backdrop-blur-sm sm:p-8 lg:p-10">
-        <Link
+        <Link prefetch={true}
           href="/"
           className="inline-flex text-sm font-semibold text-blue-200 transition hover:text-white"
         >
@@ -72,18 +72,25 @@ export function LegalPage({ title, lastUpdated = "May 2026", intro, pdfHref, htm
           </div>
         )}
 
+        <p className="mt-8 text-sm leading-6 text-slate-300">
+          For support or refund requests, email{" "}
+          <a className="break-words text-blue-200 underline underline-offset-4 hover:text-white" href="mailto:support@adamsampson.com">
+            support@adamsampson.com
+          </a>.
+        </p>
+
         <nav
           aria-label="Legal navigation"
           className="mt-12 flex flex-wrap items-center gap-4 border-t border-white/10 pt-6 text-sm font-semibold text-blue-200"
         >
           <div className="flex flex-wrap gap-4">
             {legalLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="transition hover:text-white">
+              <Link prefetch={true} key={link.href} href={link.href} className="transition hover:text-white">
                 {link.label}
               </Link>
             ))}
           </div>
-          <Link href="/" className="sm:ml-auto transition hover:text-white">
+          <Link prefetch={true} href="/" className="sm:ml-auto transition hover:text-white">
             Shotmap Studio
           </Link>
         </nav>
