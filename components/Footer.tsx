@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { supportEmail } from "@/lib/support";
 
 const links = [
   { label: "Access", href: "/access" },
@@ -25,7 +26,7 @@ export function Footer() {
             </Link>
           ))}
           <a
-            href="mailto:support@adamsampson.com"
+            href={`mailto:${supportEmail}`}
             className="inline-flex max-sm:min-h-[44px] items-center px-2 font-medium text-slate-400 transition hover:text-blue-200 active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
           >
             Support

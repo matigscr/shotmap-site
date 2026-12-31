@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { supportEmail } from "@/lib/support";
 
 type LegalSection = {
   heading: string;
@@ -74,8 +75,8 @@ export function LegalPage({ title, lastUpdated = "May 2026", intro, pdfHref, htm
 
         <p className="mt-8 text-sm leading-6 text-slate-300">
           For support or refund requests, email{" "}
-          <a className="break-words text-blue-200 underline underline-offset-4 hover:text-white" href="mailto:support@adamsampson.com">
-            support@adamsampson.com
+          <a className="break-words text-blue-200 underline underline-offset-4 hover:text-white" href={`mailto:${supportEmail}`}>
+            {supportEmail}
           </a>.
         </p>
 
