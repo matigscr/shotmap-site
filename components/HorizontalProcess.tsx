@@ -157,8 +157,8 @@ const visualTiming = [
 const DESKTOP_SCROLL_HEIGHT_VH = 680;
 const SCROLL_ENTRY_VIEWPORT_FRACTION = 0.92;
 const DESKTOP_PIN_START = SCROLL_ENTRY_VIEWPORT_FRACTION / (DESKTOP_SCROLL_HEIGHT_VH / 100 - 1 + SCROLL_ENTRY_VIEWPORT_FRACTION);
-const DESKTOP_PROCESS_SCROLL_HEIGHT_CLASS = "shotmap-process-desktop hidden h-[680vh] min-[900px]:block motion-reduce:hidden";
-const STACKED_PROCESS_CLASS = "shotmap-process-stacked px-5 py-16 sm:px-8 sm:py-20 max-[899px]:block min-[900px]:hidden motion-reduce:block";
+const DESKTOP_PROCESS_SCROLL_HEIGHT_CLASS = "shotmap-process-desktop hidden h-[680vh] min-[900px]:block motion-reduce:!hidden";
+const STACKED_PROCESS_CLASS = "shotmap-process-stacked px-5 py-16 sm:px-8 sm:py-20 max-[899px]:block min-[900px]:hidden motion-reduce:!block";
 
 function getTimingLabel(progress: number, timing: { end: number; label: string }[]) {
   return timing.find((item) => progress <= item.end)?.label ?? timing[timing.length - 1].label;
@@ -219,6 +219,7 @@ export function HorizontalProcess() {
   const showDesktop = desktopMotion === true && desktopPrepared;
   return (
     <section
+      id="how-it-works"
       ref={sectionRef}
       className="relative overflow-clip"
       data-process-state={showDesktop ? "desktop-ready" : desktopMotion === true ? "desktop-pending" : "stacked"}

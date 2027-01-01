@@ -21,7 +21,7 @@ export function Hero() {
     <section
       ref={heroRef}
       data-pause-offscreen
-      className="relative flex min-h-[calc(100svh-96px)] items-center overflow-x-hidden px-5 pb-5 pt-10 sm:min-h-[calc(100svh-104px)] sm:px-8 sm:pb-6 sm:pt-12 lg:min-h-[calc(100vh-112px)] lg:items-start lg:pb-5 lg:pt-12"
+      className="relative flex min-h-[calc(100svh-96px)] items-center overflow-x-hidden px-5 pb-5 pt-[22px] sm:min-h-[calc(100svh-104px)] sm:px-8 sm:pb-6 min-[841px]:pt-12 lg:min-h-[calc(100vh-112px)] lg:items-start lg:pb-5 lg:pt-12"
     >
       <motion.div
         style={{ y: shouldReduceMotion ? 0 : gridY }}
@@ -37,7 +37,7 @@ export function Hero() {
             transition={{ duration: 0.7 }}
           >
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-40 sm:h-40 sm:w-52 -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-blue-400/30 blur-3xl lg:left-[4.625rem] lg:translate-x-0" />
-            <div className="relative h-[6.5rem] w-[6.5rem] sm:h-[9.25rem] sm:w-[9.25rem] overflow-hidden rounded-[1.3rem] shadow-[0_0_34px_rgba(59,130,246,0.54),0_18px_38px_rgba(0,0,0,0.48)]">
+            <div className="relative h-[6.5rem] w-[6.5rem] sm:h-[9.25rem] sm:w-[9.25rem] rounded-[16%] shadow-[0_0_34px_rgba(59,130,246,0.54),0_18px_38px_rgba(0,0,0,0.48)]">
               <Image
                 src="/shotmap-app-icon.png"
                 alt="Shotmap Studio"

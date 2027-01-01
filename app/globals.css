@@ -193,15 +193,9 @@ body {
   }
 }
 
+/* Anchor navigation needs actual section heights before scrolling starts. */
 .render-contained {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 900px;
-}
-
-@media (max-width: 767px) {
-  .render-contained {
-    contain-intrinsic-size: 1px 760px;
-  }
+  contain: layout style;
 }
 
 /* The following keep the original decorative keyframes/timing, but let the
@@ -273,4 +267,48 @@ html[data-motion-paused] .motion-loop,
    paint the sticky visual or its many image layers when outside the viewport. */
 .shotmap-process-desktop[data-motion-offscreen="true"] > .sticky {
   visibility: hidden;
+}
+
+.studio-header {
+  position: relative;
+  z-index: 45;
+  background: #080f1c;
+  border-bottom: 1px solid #9ecaff29;
+  color: #e5edf9;
+  font: 500 15px/1.25 -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+
+.studio-header nav, .studio-header a, .studio-links {
+  display: flex;
+  align-items: center;
+}
+
+.studio-header nav {
+  max-width: 1280px;
+  margin: auto;
+  width: calc(100% - 64px);
+  min-height: 67px;
+  gap: clamp(20px, 2.5vw, 40px);
+}
+
+.studio-header a { min-height: 42px; white-space: nowrap; }
+.studio-brand { margin-right: auto; font-size: 19px; letter-spacing: -.6px; font-weight: 660; color: white; }
+.studio-links { gap: inherit; }
+.studio-parent { color: #9acbff; }
+.studio-parent::before { content: ""; height: 19px; border-left: 1px solid #ffffff35; margin-right: 24px; }
+.studio-header a:hover { color: #7bbbff; }
+.studio-header a:focus-visible { outline: 2px solid #9acbff; outline-offset: 3px; }
+
+@media (max-width: 840px) {
+  .studio-header nav { width: calc(100% - 36px); flex-wrap: wrap; padding-top: 5px; gap: 0; }
+  .studio-brand { font-size: 16px; }
+  .studio-parent { font-size: 13px; }
+  .studio-parent::before { display: none; }
+  .studio-links { order: 1; flex-basis: 100%; justify-content: space-between; font-size: 14px; }
+}
+
+@media (max-width: 359px) {
+  .studio-header nav { width: calc(100% - 22px); }
+  .studio-brand { font-size: 14px; }
+  .studio-parent { font-size: 11px; }
 }
