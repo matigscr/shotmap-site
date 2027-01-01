@@ -1,3 +1,4 @@
+import { StudioHeader } from "@/components/StudioHeader";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -27,24 +28,14 @@ const details = [
 
 export default function AccessPage() {
   return (
+    <>
+    <StudioHeader page="access" />
     <main className="relative z-10 min-h-screen overflow-hidden bg-[#0a0a0d] px-5 py-8 text-white sm:px-8 lg:py-10">
       <div className="cinematic-grid pointer-events-none absolute inset-0 opacity-45" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-blue-500/10 blur-3xl" />
       <div className="pointer-events-none absolute left-1/2 top-24 h-[28rem] w-[28rem] -translate-x-1/2 rounded-[50%] bg-blue-400/12 blur-[150px]" />
 
       <div className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl flex-col">
-        <nav className="flex items-center justify-between gap-4 text-sm">
-          <Link prefetch={true} href="/" className="inline-flex min-h-[44px] items-center font-semibold text-blue-200 transition hover:text-white">
-            Back to Shotmap Studio
-          </Link>
-          <a
-            href="https://access.shotmapstudio.com"
-            className="inline-flex min-h-[44px] items-center text-slate-400 transition hover:text-white"
-          >
-            Open Access
-          </a>
-        </nav>
-
         <section className="grid flex-1 items-center gap-8 py-14 sm:py-16 lg:grid-cols-[1fr_0.86fr] lg:py-20">
           <div className="text-center lg:text-left">
             <div className="mb-5 flex flex-col items-center gap-3 text-center lg:flex-row lg:items-center lg:text-left">
@@ -108,5 +99,6 @@ export default function AccessPage() {
         </section>
       </div>
     </main>
+    </>
   );
 }

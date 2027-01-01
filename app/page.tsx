@@ -1,4 +1,4 @@
-import { supportEmail } from "@/lib/support";
+import { StudioHeader } from "@/components/StudioHeader";
 import Link from "next/link";
 import { AccessSection } from "@/components/AccessSection";
 import { CredibilityStrip } from "@/components/CredibilityStrip";
@@ -14,20 +14,7 @@ import { Workflow } from "@/components/Workflow";
 export default function Home() {
   return (
     <>
-      <header className="studio-header" id="top">
-        <nav aria-label="Main">
-          <a className="studio-brand" href="#top">ShotMap Studio</a>
-          <div className="studio-links">
-            <a href="#how-it-works">How it works</a>
-            <a href="#pricing">Pricing</a>
-            <Link href="/access">Access</Link>
-            <a href={`mailto:${supportEmail}`}>Support</a>
-          </div>
-          <a className="studio-parent" href="https://matigs.app/professional/" target="_blank" rel="noopener">
-            Matigs Professional ↗
-          </a>
-        </nav>
-      </header>
+      <StudioHeader page="home" />
       <main className="relative z-10 min-h-screen text-white">
         <Hero />
         <section className="relative z-20 border-y border-white/10 bg-white/[0.025] px-5 py-3 text-center sm:px-8">
